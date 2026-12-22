@@ -1,0 +1,7 @@
+﻿PS_*.csv
+*.csv
+venv/
+__pycache__/
+*.pyc
+.claude/
+*.zip
