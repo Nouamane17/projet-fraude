@@ -142,6 +142,15 @@ que le modèle rate. PaySim ne contient que 5 vrais vols partiels (3 à l'entra�
 dont 1 détecté) : le modèle n'a pas assez d'exemples pour apprendre ce type de fraude. Une alerte sur une transaction saisie à la
 main est comptée comme « fausse alerte » dans le tableau de bord, faute d'étiquette réelle.
 
+### Règle appliquée avant le modèle
+
+Une transaction saisie à la main dont le montant dépasse le solde de l'émetteur est **refusée
+pour solde insuffisant**, sans être envoyée au modèle. La règle ne s'applique pas au rejeu :
+beaucoup de transactions normales de PaySim dépassent le solde enregistré.
+
+À l'inverse, vider son compte peut être légitime, alors que le modèle tend à signaler un tel
+virement (particularité de PaySim). Un système réel demanderait plus d'informations.
+
 ### Depuis le tableau de bord
 
 La détection étant lancée (terminal A ci-dessus), ouvrir http://localhost:8501, remplir

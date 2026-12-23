@@ -12,7 +12,7 @@ import psycopg2
 import streamlit as st
 
 from envoyer_transaction import HIST, attendre_resultat, envoyer
-from explications import indices
+from explications import indices, motif_refus
 
 st.set_page_config(page_title="Détection de fraudes en temps réel", layout="wide")
 
@@ -64,6 +64,12 @@ def formulaire():
         if not envoye:
             st.caption("La détection (streaming_scoring.py) doit tourner. Une transaction saisie "
                        "n'a pas de vraie étiquette : une alerte compte comme « fausse alerte ».")
+            return
+        refus = motif_refus(montant, solde)
+        if refus:
+            st.error(f"**REFUSÉE** · {refus}")
+            st.caption("Règle bancaire appliquée avant le modèle : la transaction ne lui est pas "
+                       "envoyée et ne change pas les compteurs.")
             return
         if not dest.strip():
             st.error("Indiquez un destinataire.")

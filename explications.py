@@ -4,6 +4,18 @@ Ce ne sont pas les calculs du modèle : seulement des faits observés sur la tra
 """
 
 
+def motif_refus(montant, solde):
+    """Règle bancaire appliquée AVANT le modèle aux transactions saisies à la main.
+
+    Elle n'est pas appliquée au rejeu : dans PaySim, beaucoup de transactions normales
+    dépassent le solde enregistré. Renvoie None si la transaction peut être notée.
+    """
+    if montant > solde:
+        m, s = (f"{x:,.2f}".replace(",", " ") for x in (montant, solde))
+        return f"solde insuffisant (montant {m}, solde {s})"
+    return None
+
+
 def indices(t):
     """t : ligne de l'historique (amount, soldes d'avant et variables du modèle)."""
     montant, solde = float(t["amount"]), float(t["oldbalanceOrg"])

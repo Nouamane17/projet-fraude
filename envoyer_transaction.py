@@ -19,6 +19,8 @@ import time
 import pandas as pd
 from confluent_kafka import Producer
 
+from explications import motif_refus
+
 HIST = os.environ.get("HISTORIQUE_DIR", "/historique")
 KAFKA_SERVERS = os.environ.get("KAFKA_SERVERS", "kafka:19092")
 TOPIC = os.environ.get("TOPIC_TRANSACTIONS", "transactions")
@@ -108,6 +110,10 @@ def main():
     montant = a.montant if a.montant is not None else demander("Montant : ", montant_positif)
     solde = a.solde if a.solde is not None else demander(
         "Solde de l'émetteur avant : ", nombre)
+    refus = motif_refus(montant, solde)
+    if refus:
+        print(f"\nDécision : REFUSÉE, {refus}. Non envoyée au modèle.")
+        return
     dest = a.destinataire or demander("Destinataire (ex. C123456) : ", compte)
     solde_dest = (a.solde_destinataire if a.solde_destinataire is not None
                   else demander("Solde du destinataire avant : ", nombre))
